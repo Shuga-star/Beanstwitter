@@ -1,0 +1,54 @@
+  <header class="header-nav">
+     <nav class="head-letter1">
+     <a href="#first-block">Home</a>
+     </nav>
+    <nav class="head-letter1">
+    <a href="#second-block">診断</a>
+    </nav>
+    <nav class="head-letter1">
+    <a href="#third-block">学習手段一覧</a>
+    </nav>
+    <% if user_signed_in? %>
+      <%= link_to "ログアウト",
+            destroy_user_session_path, class:"head-letter",
+            data: { turbo_method: :delete, turbo_confirm: "ログアウトしますか？" } %>
+    <% else %>
+       <%= link_to "ログイン", new_user_session_path, class:"head-letter" %>
+    <%end%>
+  </header>
+
+  <section id="first-block">
+  <div class="title-container">
+      <h1>学ぶ手段参考サイト</h1>
+      <h6>自分の興味外だけど知っておきたい一般知識はありますか？</h6>
+      <h6>他のユーザーの皆さんは特定知識をどう身に着けているのか参考にしてみませんか？</h6>
+      <h6>自分に合う手段を見つけて、最終的に興味がない知識を身に着けるためのサイトです。</h6>
+      <h6>＊wedサイト作成の講座で作成したサイトです。</h6>
+    </div>
+    </section>
+    <section id="second-block">
+    <div class="title-container2">
+    <h6>お試し一分診断</h6>
+    <h6>＊本診断は無根拠で作られたものです。</h6>
+    <h6>勉強がつまらないと思ったそこのあなた！あなたにお勧めのアニメ「どらえもん」に出てくるひみつ道具は？</h6>
+    <%= link_to '診断はこちらから', perfumes_path, class: 'btn-diagnosis' %>
+     </div>
+    </section>
+    <section id="third-block">
+    <div class="title-container3">
+     <h6>手段一覧</h6>
+    
+   
+     <div class="title-container4">
+       <%= link_to 'テレビ番組', tvs_path, class: 'btn-diagnosis' %>
+       <%= link_to '本', books_path, class: 'btn-diagnosis' %>
+       <%= link_to 'アプリ', apps_path, class: 'btn-diagnosis' %>
+       <%= link_to 'その他', others_path, class: 'btn-diagnosis' %>
+      </div>
+  </div>
+    </section>
+
+
+  <footer>	
+    <small>© 2025 Shuga Boku</small>
+  </footer>

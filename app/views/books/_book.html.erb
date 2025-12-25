@@ -1,0 +1,22 @@
+<div id="<%= dom_id book %>">
+  <p>
+    
+    <%= book.title %>
+  </p>
+
+  <% if book.image.attached? %>
+  <%= image_tag book.image, size: '250x200' %>
+<% end %>
+
+  <p>
+    
+    <%= book.line %>
+  </p>
+
+  <p>
+    
+    <%= book.add %>
+  </p>
+
+  
+</div>

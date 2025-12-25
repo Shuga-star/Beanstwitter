@@ -1,0 +1,75 @@
+<header1>
+<% if user_signed_in? %>
+  <%= link_to "投稿する ", new_app_path, class:'head-letter' %>
+  <%= link_to "ログアウト",
+            destroy_user_session_path, class:"head-letter",
+            data: { turbo_method: :delete, turbo_confirm: "ログアウトしますか？" } %>
+<% else %>
+  <%= link_to "ログインして投稿", new_user_session_path, class:"head-letter" %>
+<% end %>
+<%= link_to 'トップページに戻る  ', tweets_path, class:'head-letter' %>
+</header1>
+<div class="page">
+<br>
+<br>
+<br>
+<h3> おすすめのアプリ</h3>
+<br>
+<h6> タグから探す</h6>
+<%= form_tag({controller:"apps",action:"index"}, method: :get) do %>
+  <ul class="tag-list">
+    <% Tag.all.each do |t| %>
+       <li class="tag-item">
+        <%= check_box_tag "tag_ids[]", t.id, false %>
+        <%= t.name %>
+       </li>
+    <% end %>
+  </ul>
+    <%= submit_tag '検索', class: 'search-btn' %>
+<% end %>
+<br>
+<div class="page-layout">
+ <div class="tweets-container">
+   <% @apps.each do |t| %>
+    <div class="tv">
+      <% if t.image.attached? %>
+            <%= image_tag t.image, size: '250x200'%>
+        <% end %>
+      <%= t.line %>
+       <% t.tags.each do |tag| %>
+    <span><%= tag.name %></span>
+  <% end %>
+      <% if user_signed_in? %>
+        <% if current_user.already_liked?(t) %>
+          
+            <%= link_to like_path(id: t.id,likeable_id: t.id, likeable_type: 'App'),data: { turbo_method: :delete } do %>
+            <i class="fas fa-heart"></i><%= t.likes.count %>
+          <% end %>
+        <% else %>
+       
+          <%= link_to likes_path(likeable_id: t.id, likeable_type: 'App'),data: { turbo_method: :post } do %>
+            <i class="fas fa-heart"></i><%= t.likes.count %>
+          <% end %>
+        <% end %>
+      <% else %>
+        <i class="fas fa-heart"></i><%= t.likes.count %>
+      <% end %>
+      <%= link_to "詳細へ", app_path(t.id) %>
+
+      <% if user_signed_in? && (t.user == current_user || current_user.admin?) %>
+      <%= link_to "編集する", edit_app_path(t.id) %>
+      <%= button_to "削除する", app_path(t.id),  method: :delete,
+      data: { turbo_confirm: "本当に削除しますか？" }  %>
+        <% end %>
+    </div>
+  <% end %>
+ </div>
+
+  <div class="side-link">
+    <h6 class="side-title"> 手段一覧</h6>
+   <%= link_to '本', books_path, class:"side" %>
+   <%= link_to 'テレビ番組', tvs_path, class:"side" %>
+   <%= link_to 'その他', others_path, class:"side" %>
+   </div>
+</div>
+</div>

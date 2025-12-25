@@ -1,0 +1,47 @@
+<header1>
+<%= link_to 'トップページに戻る  ', tweets_path, class:'head-letter' %>
+</header1>
+<div class="page">
+ <br>
+ <br>
+ <br>
+ <h6>質問</h6>
+<%= form_for(@perfume, class: 'form-horizontal', role: 'form') do |f| %>
+    <div class="perfume-container">
+        <div class="col-12">
+            <p>Q1. 今勉強しようとしている、あるいは勉強している内容は理解しやすい</p>
+        </div>
+        <div class="col-6">
+            <%= f.radio_button :question1, "1", id: "custom_id1" %>
+            <label for="custom_id1">理解しやすい</label>
+            <%= f.radio_button :question1, "2", id: "custom_id2" %>
+            <label for="custom_id2">内容による</label>
+             <%= f.radio_button :question1, "3", id: "custom_id3" %>
+            <label for="custom_id2">わけわからない</label>
+        </div>
+        <div class="col-12">
+            <p>Q2. どちらかと言うと普段自分に厳しい方だ</p>
+        </div> 
+        <div class="col-6">
+            <%= f.radio_button :question2, "1", id: "custom_id3" %>
+            <label for="custom_id3">そう思う</label>
+            <%= f.radio_button :question2, "2", id: "custom_id4" %>
+            <label for="custom_id4">そう思わない</label>
+        </div>   
+        <div class="col-12">
+            <p>Q3. どちらかと言うと今の生活は同じことの連続が多い</p>
+        </div>
+        <div class="col-6">
+            <%= f.radio_button :question3, "1", id: "custom_id5" %>
+            <label for="custom_id5">そう思う</label>
+            <%= f.radio_button :question3, "2", id: "custom_id6" %>
+            <label for="custom_id6">そう思わない</label>
+        </div>
+    
+       
+    </div>
+    <div class="sindanbotan">
+        <%= f.submit " 結果 " %>
+    </div>
+<% end %>
+</div>

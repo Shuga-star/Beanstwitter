@@ -1,0 +1,143 @@
+
+
+
+
+.header-nav {
+  background-color: #e9a02a;
+  position: fixed;
+  height: 60px;
+  width: 100%;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+ z-index: 1000; 
+}
+
+
+nav {
+  margin-right: 5%;
+}
+a {
+  color: #fff;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #e9a02a;
+}
+.header-nav nav a {
+  color: #5f5434;        /* 親の色を使う */
+  text-decoration: none;
+}
+
+.header-nav nav a:hover {
+  color: #5f5434;
+  text-decoration: underline;
+}
+
+#first-block {
+  position: relative; 
+   background-image: image-url("home.jpg");
+   background-size: cover;
+  height: 700px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  
+}
+#first-block::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.6);
+}
+.title-container {
+   flex-direction: column-reverse;
+   text-align: center;
+  position: relative;
+ 
+
+}
+
+h1 {
+  font-size: 80px;
+  font-family:serif;
+  color: #5f5434;
+  margin-bottom: 60px;
+}
+
+h6 {
+  font-size: 20px;
+  font-family: serif;
+  color: #5f5434;
+  margin-bottom: 20px;
+  padding-left: 20px; 
+  
+}
+
+
+#second-block {
+  height: 500px;
+  background-color: #f6ecdc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.title-container2 {
+   flex-direction: column;
+   text-align: center;
+ 
+
+}
+.btn-diagnosis {
+  font-size: 48px;          /* 文字を大きく */
+  padding: 24px 48px;       /* 枠の内側余白 */
+  border: 2px solid #e9a02a;   /* 枠線 */
+  border-radius: 24px;       /* 角丸 */
+  text-decoration: none;    /* 下線を消す */
+  color: #5f5434;
+  background-color: #f6ecdc; /* 半透明の白 */
+  display: inline-block;    /* paddingを効かせる */
+}
+
+.btn-diagnosis:hover {
+  background-color: #e9a02a;
+  color: #f6ecdc;
+}
+
+
+#third-block {
+  height: 500px;
+  background-color: #f6ecdc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.title-container3 {
+   flex-direction: column;
+   text-align: center;
+display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.title-container4 {
+   flex-direction: row;
+   text-align: center;
+
+}
+
+
+footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  height: 50px;
+  background-color: #e9a02a;
+  font-size: 15px;
+  color: #5f5434;
+}

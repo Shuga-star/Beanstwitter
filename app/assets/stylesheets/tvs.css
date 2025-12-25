@@ -1,0 +1,140 @@
+
+header1 {
+  background-color: #e9a02a;
+  position: fixed;
+  height: 60px;
+  width: 100%;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  
+  padding-right: 50px;
+}
+.head-letter {
+  font-size: 18px;          /* 文字を大きく */
+  padding: 6px 12px;       /* 枠の内側余白 */
+  border: 2px solid #e9a02a;   /* 枠線 */
+  border-radius: 12px;       /* 角丸 */
+  text-decoration: none;    /* 下線を消す */
+  color: #5f5434;
+  background-color: #f6ecdc; /* 半透明の白 */
+  display: inline-block;    /* paddingを効かせる */
+}
+
+.head-letter:hover {
+  background-color: #5f5434;
+  color: #ffffff;
+  border: 2px solid #5f5434; 
+  border-radius: 12px;
+}
+.page{
+    background-color: #f6ecdc;
+    padding-bottom: 20px;
+}
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;      /* 画面が狭いときに折り返す */
+  gap: 24px;            /* タグ同士の間隔 */
+  list-style: none;     /* ・を消す */
+  padding: 0;
+  margin: 0 0 16px 0;
+  padding-left: 20px; 
+  background-color: #f6ecdc;
+}
+
+.tag-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.search-btn{
+    margin-left: 20px; 
+  
+}
+.page-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  background-color: #f6ecdc;
+  
+}
+.tweets-container {
+    flex: 1;   /* ★ 残り幅をすべて使う */
+  display: flex;
+  flex-wrap: wrap;        /* 複数カードを横並びにする場合 */
+  gap: 24px;
+  padding-left: 20px; 
+}
+.side-link {
+  width: 120px;            /* 右側専用スペース */
+  flex-shrink: 0;          /* カードに押されない */
+  text-decoration: none;
+  border-left: 2px solid #5f5434; 
+  padding-left: 20px; 
+  padding-right: 20px;
+  flex-direction: column;
+  align-items: flex-start;
+  display:flex
+  
+}
+.side-title{
+  text-align: left;
+  margin-left: -20px;
+}
+.side{
+  flex-direction: column;
+}
+.tv {
+  width: 260px;           /* 画像サイズに合わせる */
+  display: flex;
+  flex-direction: column; /* ★ 縦並び */
+  gap: 8px;               /* 各要素の間隔 */
+
+  background-color: #f6ecdc;
+  border-radius: 8px;
+  padding: 12px;
+}
+.field input[type="text"],
+.field textarea {
+  width: 100%;           /* ★ 横幅いっぱい */
+  box-sizing: border-box;/* padding含めて100% */
+  padding: 8px 12px;
+  font-size: 16px;
+  margin-left: 20px;
+}
+form {
+  max-width: 800px;   /* 大きくなりすぎ防止（任意） */
+  margin: 0;     /* 中央寄せ */
+}
+.comment-wrapper textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  font-size: 16px;
+  min-height: 100px;
+ 
+}
+.tag-form input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  font-size: 16px;
+  margin-left: 20px;
+}
+.tv,
+.comment-wrapper,
+.tag-form {
+  max-width: 800px;   /* 画面いっぱいにしたいなら削除 */
+  
+}
+.tv-show {
+  width: 100%;           /* 画像サイズに合わせる */
+  display: flex;
+  flex-direction: column; /* ★ 縦並び */
+  gap: 20px;               /* 各要素の間隔 */
+  padding: 20px;
+  
+}

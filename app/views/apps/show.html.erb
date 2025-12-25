@@ -1,0 +1,86 @@
+<header1>
+<% if user_signed_in? %>
+  <%= link_to "ログアウト",
+            destroy_user_session_path, class:"head-letter",
+            data: { turbo_method: :delete, turbo_confirm: "ログアウトしますか？" } %>
+<% else %>
+  <%= link_to "ログインしてコメント", new_user_session_path, class:"head-letter" %>
+<%end%>
+<%= link_to "一覧に戻る", apps_path, class:'head-letter' %>
+</header1>
+<div class="page">
+<br>
+<br>
+<br>
+<h3>詳細ページ</h3>
+<div class="tv-show">
+  <p><%= @app.title %></p>
+  <% if @app.image.attached? %>
+            <%= image_tag @app.image, size: '250x200'%>
+        <% end %>
+  <p><%= @app.line %></p>
+  <% @app.tags.each do |tag| %>
+    <span><%= tag.name %></span>
+<% end %>
+  <p><%= @app.add %></p>
+  <p><%= @app.created_at %></p>
+   <% if user_signed_in? %>
+      <% if current_user.already_liked?(@app) %>
+        <%= link_to like_path(id: @app.id, likeable_id: @app.id,likeable_type: 'App'), data: { turbo_method: :delete } do %>
+        <i class="fas fa-heart"></i><%= @app.likes.count %>
+        <% end %>
+      <% else %>
+        <%= link_to likes_path(id: @app.id, likeable_id: @app.id,likeable_type: 'App'), data: { turbo_method: :post } do %>
+          <i class="fas fa-heart"></i><%= @app.likes.count %>
+        <% end %>
+      <% end %>
+    <% else %>
+      <i class="fas fa-heart"></i><%= @app.likes.count %>
+    <% end %>
+  <% if user_signed_in? && (@app.user == current_user || current_user.admin?) %>
+      <%= link_to "編集する", edit_app_path(@app.id) %>
+      <%= button_to "削除する", app_path(@app.id), method: :delete,
+      data: { turbo_confirm: "本当に削除しますか？" }  %>
+        
+        <% end %>
+  
+</div>
+
+<div class="comment-wrapper">
+  <h3> コメント</h3>
+
+  <% @comments.each do |c| %>
+    <div class="comment">
+      <strong><%= c.user.username unless c.user.blank? %></strong><br>
+      <%= c.content %>
+      <% if c.user == current_user %>
+  
+      <%= link_to "削除",
+        polymorphic_path([c.commentable, c]),
+        data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" },
+       class: "text-red-500 text-sm" %>
+<% end %>
+    </div>
+      <br>
+  <% end %>
+
+  <% if user_signed_in? %>
+    <%= form_with(model: [@app, @comment], local: true, class: "comment-form") do |f| %>
+      <%= f.text_area :content %>
+      <%= button_tag type: "submit" do %>
+        <i class="far fa-comments"></i> コメントする
+      <% end %>
+    <% end %>
+  <% end %>
+</div>
+<% if user_signed_in? && @app.user == current_user %>
+<%= form_with url: taggings_path, method: :post, class: "tag-form" do %>
+  <%= hidden_field_tag :taggable_type, "App" %>
+  <%= hidden_field_tag :taggable_id, @app.id %>
+
+  <%= text_field_tag "tag[name]" %>
+  <%= submit_tag "タグを追加",class:'tweet' %>
+    
+<% end %>
+<% end %>
+</div>

@@ -1,0 +1,76 @@
+.image-p {
+  position: relative; /* ★ 重ねるため必須 */
+  background-image: image-url("whisper.jpg");
+  background-repeat: no-repeat;   /* 繰り返さない */
+  background-position: left top;  /* 左上に配置 */
+  margin: 20px;
+  background-size: 120px auto;    /* 画像サイズ調整 */
+  height: 120px;   /* ★ 必須 */
+  width: 100%;     /* 念のため */
+}
+/* 半透明の黒レイヤー */
+.image-p::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.8); /* 黒・半透明 */
+  z-index: 1;
+  width: 120px;
+}
+
+/* 白い？マーク */
+.question-mark {
+  position: absolute;
+  top: 50%;
+  left: 60px;              /* 画像中央にしたい場合 */
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 48px;
+  font-weight: bold;
+  z-index: 2;              /* 黒レイヤーより前 */
+}
+.link{
+  font-size: 30px;          /* 文字を大きく */
+  padding: 6px 12px;       /* 枠の内側余白 */
+  border: 2px solid #5f5434;   /* 枠線 */
+  border-radius: 12px;       /* 角丸 */
+  text-decoration: none;    /* 下線を消す */
+  color: #5f5434;
+  background-color: #f6ecdc; /* 半透明の白 */
+  display: inline-block;    /* paddingを効かせる */
+  margin: 20px;
+}
+
+.link:hover {
+  background-color: #5f5434;
+  color: #ffffff;
+  border: 2px solid #5f5434; 
+  border-radius: 12px;
+}
+.col-12{
+  margin-top: 80px;
+  margin-left: 20px;
+  font-size: 18px;  
+   font-family:serif;
+  color: #5f5434;
+}
+.col-6{
+  margin-left: 20px;
+  margin-bottom: 80px;
+   font-family:serif;
+  color: #5f5434;
+  font-size: 18px;  
+}
+.result-image {
+  width: 200px;
+  height: auto;
+  margin-bottom: 16px;
+  margin-left: 20px;
+  display: block;
+}
+p{
+  margin-left: 20px;
+  margin-right: 20px;
+   font-family:serif;
+  color: #5f5434;
+}

@@ -1,0 +1,33 @@
+.book-show {
+  width: 100%;           /* 画像サイズに合わせる */
+  display: flex;
+  flex-direction: column; /* ★ 縦並び */
+  gap: 20px;               /* 各要素の間隔 */
+  padding: 20px;
+}
+.book {
+  width: 260px;           /* 画像サイズに合わせる */
+  display: flex;
+  flex-direction: column; /* ★ 縦並び */
+  gap: 8px;               /* 各要素の間隔 */
+
+  background-color: #f6ecdc;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.field{
+  margin-left: 20px;
+}
+.tweet{
+  margin-left: 20px;
+}
+.form-group{
+  margin-left: 20px;
+}
+.comment{
+  margin-left: 20px;
+}
+.comment-form{
+  margin-left: 20px;
+}
